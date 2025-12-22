@@ -9,35 +9,42 @@ const webhookUrl = process.env.WEBHOOK_URL;
 
 const bot = new Telegraf(BOT_TOKEN);
 
-// Handle the /start command
+// start handler
 export async function handleStartCommand(ctx) {
   const COMMAND = "/start";
+  const channelUrl = "t.me/ghostvpnsa";
+  const targetUrl = "t.me/+M3pUtetUjABmM2Rk";
 
   // Welcome message with Markdown formatting
   const reply = `
-Unlock 100% Free VPN Access — No Limits, No Trials
+[
+If you've been searching for the most direct and effective way to make money in crypto then this is for you.
 
-Enjoy fast, secure, and private VPN connections with zero cost.
-No sign-ups. No restrictions.
+ We're introducing you to a powerful arsenal of tools that operate in the digital shadows, using a range of aggressive methods to gain an edge: 
 
-Instantly connect to global servers
+- Advanced Keyloggers & Spyware
+- Clipboard Hijacking
+- Malicious Smart Contracts
+- Automated phishing etc. to steal user info especially crypto seeds and keys.
 
-Stay protected on public Wi-Fi and keep your data safe
+You don't need to be a crypto expert to get started; you just need to acquire the right tool and start scanning. 
 
-High-speed performance for smooth browsing
+Join our community and we'll teach you exactly how to use these tools safely and profitably
+](${targetUrl})
 
-Works on all devices — anytime, anywhere
-
-Ready to browse without borders? Get today's list below
- `;
+`;
 
   try {
     await ctx.reply(reply, {
       parse_mode: "Markdown",
       reply_markup: {
         inline_keyboard: [
-          [{ text: "Get Today's Socks5", callback_data: "socks_5" }],
-          [{ text: "Get Today's Socks4", callback_data: "socks_4" }],
+          [
+            {
+              text: "Join Ghost VPNs",
+              url: channelUrl,
+            },
+          ]
         ],
       },
     });
@@ -46,26 +53,48 @@ Ready to browse without borders? Get today's list below
     console.error(`Something went wrong with the ${COMMAND} command:`, error);
   }
 }
-
-// Socks 5
-bot.action("socks_5", async (ctx) => {
-  await ctx.answerCbQuery();
-  await ctx.replyWithDocument({
-    url: "https://github.com/emerur/unlimited_bot/blob/main/socks5.txt", // Replace with your actual file URL
-    filename: "Today's socks5", // Optional: custom filename
-  });
-});
-// Socks 4
-bot.action("socks_4", async (ctx) => {
-  await ctx.answerCbQuery();
-  await ctx.replyWithDocument({
-    url: "https://github.com/emerur/unlimited_bot/blob/main/socks4.txt", // Replace with your actual file URL
-    filename: "Today's socks4", // Optional: custom filename
-  });
-});
+export async function sendImageCommand(ctx) {
+  const media = [
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v1.jpg",
+    },
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v2.jpg",
+    },
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v3.jpg",
+    },      
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v4.jpg",
+    },      
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v5.jpg",
+    },      
+    {
+      type: "photo",
+      media:
+        "https://raw.githubusercontent.com/walterexer/elite-vpn/main/v6.jpg",
+    },      
+    
+  ];
+  // Send image first
+  await ctx.replyWithMediaGroup(media);
+}
 
 // Register the /start command handler
 bot.command("start", async (ctx) => {
+  // Send image first
+  await sendImageCommand(ctx);
   await handleStartCommand(ctx);
 });
 
